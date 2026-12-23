@@ -1,0 +1,17 @@
+name: alerts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 15 * * 1-5"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests tzdata
+      - run: python alerts.py
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
